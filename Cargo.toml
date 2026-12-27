@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "step-01-project-setup",
+    "step-02-minimal-plugin",
+    "step-03-parameters",
+    "step-04-dsp",
+    "step-05-presets",
+    "step-06-transport",
+    "step-07-gui",
+    "step-08-building",
+]
+
+[profile.release]
+lto = true
+opt-level = 3
