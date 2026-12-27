@@ -257,10 +257,25 @@ struct TutorialGuiApp {
 impl NiceEguiApp for TutorialGuiApp {
     fn build(
         &mut self,
-        _egui_ctx: egui::Context,
+        egui_ctx: egui::Context,
         nice_gui_ctx: nice_plug::context::gui::GuiContext,
         _frame: &mut nice_plug_egui::Frame,
     ) -> Result<(), baseview::HandlerError> {
+        // Register a system font so text labels render instead of boxes
+        if let Ok(font_data) = std::fs::read("/usr/share/fonts/liberation/LiberationSans-Regular.ttf") {
+            let mut fonts = egui::FontDefinitions::default();
+            let font_data: &'static [u8] = Box::leak(font_data.into_boxed_slice());
+            fonts.font_data.insert(
+                "liberation_sans".to_owned(),
+                egui::FontData::from_static(font_data).into(),
+            );
+            fonts
+                .families
+                .get_mut(&egui::FontFamily::Proportional)
+                .unwrap()
+                .insert(0, "liberation_sans".to_owned());
+            egui_ctx.set_fonts(fonts);
+        }
         self.gui_context = Some(nice_gui_ctx);
         Ok(())
     }
