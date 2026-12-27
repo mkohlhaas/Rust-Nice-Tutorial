@@ -257,10 +257,12 @@ struct TutorialGuiApp {
 impl NiceEguiApp for TutorialGuiApp {
     fn build(
         &mut self,
-        _egui_ctx: egui::Context,
+        egui_ctx: egui::Context,
         nice_gui_ctx: nice_plug::context::gui::GuiContext,
         _frame: &mut nice_plug_egui::Frame,
     ) -> Result<(), baseview::HandlerError> {
+        // Ensure egui has fonts so text labels render correctly
+        egui_ctx.set_fonts(egui::FontDefinitions::default());
         self.gui_context = Some(nice_gui_ctx);
         Ok(())
     }
@@ -277,10 +279,14 @@ impl NiceEguiApp for TutorialGuiApp {
 
         ui.heading("Tutorial Plugin");
 
+        // Gain slider with explicit label
+        ui.label("Gain:");
         ui.add(ParamSlider::for_param(&self.params.gain, &setter).with_width(300.0));
 
         ui.separator();
 
+        // Cutoff slider with explicit label
+        ui.label("Cutoff:");
         ui.add(ParamSlider::for_param(&self.params.cutoff, &setter).with_width(300.0));
     }
 }
